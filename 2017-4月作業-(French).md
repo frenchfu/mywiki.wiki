@@ -5,7 +5,7 @@ img from imgur
 ![g0v Logo圖片](http://i.imgur.com/I6Xza5e.png)
 img from github
 
-
+![g0v Logo圖片](https://github.com/frenchfu/mywiki/blob/master/pass%20role.png?raw=true)
 
 ####超連結
 語法：
