@@ -3,6 +3,9 @@
 ## 核心概念
 Java 8之後，新增了一組日期和時間相關的API，都包含在「java.time」這個Package內。相較於之前的java.util.Date，java.time所提供的類別與物件，擁有以下幾點特性：
 
-### 物件的值不會被改變：java.time套件底下的物件都是Immutable Object，設計師只能夠通過一些類別或是物件方法來產生新的不同數值的物件。也因此這些物件都可以同時在不同的執行緒下被使用(thread-safe)。
-### 領域驅動設計(Domain-driven design)：java.time套件將日期與時間依據不同的使用案例，區分成不同的類別，不像以前的java.util.Date是同時結合了時間與日期和時區的大雜燴。
-### 支援多種曆法：java.time套件除了能支援國際通用的ISO 8601日期與時間的表示方式外，還支援一些non-ISO的曆法(如日本常會使用紀年年號)，都放置在java.time.chrono套件內。
+### 物件的值不會被改變：
+java.time套件底下的物件都是Immutable Object，設計師只能夠通過一些類別或是物件方法來產生新的不同數值的物件。也因此這些物件都可以同時在不同的執行緒下被使用(thread-safe)。
+### 領域驅動設計(Domain-driven design)：
+java.time套件將日期與時間依據不同的使用案例，區分成不同的類別，不像以前的java.util.Date是同時結合了時間與日期和時區的大雜燴。
+### 支援多種曆法：
+java.time套件除了能支援國際通用的ISO 8601日期與時間的表示方式外，還支援一些non-ISO的曆法(如日本常會使用紀年年號)，都放置在java.time.chrono套件內。
