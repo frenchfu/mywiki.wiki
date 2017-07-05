@@ -9,3 +9,49 @@ java.time套件底下的物件都是Immutable Object，設計師只能夠通過�
 java.time套件將日期與時間依據不同的使用案例，區分成不同的類別，不像以前的java.util.Date是同時結合了時間與日期和時區的大雜燴。
 ### 支援多種曆法：
 java.time套件除了能支援國際通用的ISO 8601日期與時間的表示方式外，還支援一些non-ISO的曆法(如日本常會使用紀年年號)，都放置在java.time.chrono套件內。
+
+## 一些工作上會用到的CODE
+
+### 取得當前時間
+_LocalDateTime currentDateTime = LocalDateTime.now();_
+
+_int year = currentDateTime.getYear();_
+
+_int month = currentDateTime.getMonthValue();_
+
+_Month m = currentDateTime.getMonth();_
+
+_int day = currentDateTime.getDayOfMonth();_
+
+_DayOfWeek w = currentDateTime.getDayOfWeek();_
+
+_int hour = currentDateTime.getHour();_
+
+_int minute = currentDateTime.getMinute();_
+
+_int second = currentDateTime.getSecond();_
+
+### 修改日期或時間
+可呼叫 WITH OR PLUS開頭的METHOD 進行設定或是加減時間
+currentDate.withDayOfMonth(1);
+LocalDateTime.now().plusWeeks(1);
+LocalDateTime.now().plusDays(7);
+
+###時間點的轉換
+_LocalDateTime.now().with(TemporalAdjusters.lastDayOfMonth());_  =>回傳時間為當月最後一天 可以不用特別判斷大月小月是這個方法的優點
+
+**TemporalAdjusters提供了next和nextOrSame與previous和previousOrSame方法，可以快速找出某一時間點往前或是往後距離最近的星期日子。**
+_previousWednesdayDateTime = LocalDateTime.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.WEDNESDAY));_
+
+_nextWednesdayDateTime = LocalDateTime.now().with(TemporalAdjusters.next(DayOfWeek.WEDNESDAY));_
+
+###減少時間精確度
+在進行時間運算的時候，常常會因為時間的精確度而造成一些誤差。例如在以往使用Date物件做日期計算的時候，都必須特意將時間設為00:00:00或者是其他固定的時刻。在java.time套件下，已有內建減少時間精確度的相關實作，就不必再由設計師自行手動調整了！
+
+_hourDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.HOURS); //捨棄比小時小的單位_
+
+
+
+
+
+**資料來源 MagicLen**
